@@ -7,7 +7,7 @@ import org.springframework.context.annotation.Configuration;
 @ConfigurationProperties(prefix = "admin")
 public class AdminConfig {
     private String email = "admin@zyra.com";
-    private String password = "admin123";
+    private String password;
     private String name = "Admin User";
 
     public String getEmail() {
