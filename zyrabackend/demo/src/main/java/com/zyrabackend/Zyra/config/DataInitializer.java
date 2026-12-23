@@ -27,6 +27,10 @@ public class DataInitializer implements CommandLineRunner {
     public void run(String... args) {
         // Create admin user if not exists
         if (!userRepository.existsByEmail(adminConfig.getEmail())) {
+            if (adminConfig.getPassword() == null || adminConfig.getPassword().isBlank()) {
+                throw new IllegalStateException("Set ADMIN_PASSWORD before the first start");
+            }
+
             User admin = new User();
             admin.setName(adminConfig.getName());
             admin.setEmail(adminConfig.getEmail());
